@@ -268,8 +268,9 @@ export function AgendarConsulta({ profissionais }: { profissionais: Profissional
           </h2>
 
           {profissionais.length === 0 ? (
-            <p className={styles.empty}>
-              Ainda não há profissionais disponíveis para agendamento. Volte em breve.
+             <p className={styles.empty}>
+              Você ainda não está vinculado a nenhum profissional. Use o código de convite em “Meus profissionais”
+              para se vincular.
             </p>
           ) : (
             <div className={styles.pros}>
@@ -313,7 +314,6 @@ export function AgendarConsulta({ profissionais }: { profissionais: Profissional
           </section>
         )}
 
-        {/* Passo 2: dia (só dias com horário livre) */}
         {profId && status === "pronto" && (
           <section ref={diaRef} className={styles.step} aria-labelledby="passo-dia">
             <h2 id="passo-dia" className={styles.stepTitle}>
@@ -403,7 +403,6 @@ export function AgendarConsulta({ profissionais }: { profissionais: Profissional
         )}
       </div>
 
-      {/* Resumo e confirmação */}
       <aside className={styles.summaryCol}>
         <section ref={resumoRef} className={styles.summary} aria-labelledby="resumo-titulo">
           <h2 id="resumo-titulo" className={styles.summaryTitle}>
