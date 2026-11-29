@@ -23,6 +23,24 @@ async function Content() {
   const { data, error } = await supabase.rpc("meus_pacientes");
   if (error) console.error("Erro ao buscar pacientes:", error);
   const pacientes = (error ? [] : (data ?? [])) as PacienteVinculado[];
+  let convites: ConviteItem[] = [];
+  if (verificado) {
+    const { data: lista, error: erroLista } = await supabase.rpc("listar_convites");
+    if (erroLista) console.error("Erro ao buscar convites:", erroLista);
+    const agora = Date.now();
+    convites = ((erroLista ? [] : (lista ?? [])) as Omit<ConviteItem, "status">[]).map(
+      (c): ConviteItem => ({
+        ...c,
+        status: c.cancelado_em
+          ? "cancelado"
+          : c.usado_em
+            ? "usado"
+            : new Date(c.expira_em).getTime() <= agora
+              ? "expirado"
+              : "pendente",
+      }),
+    );
+  }
 
   return (
     <>
