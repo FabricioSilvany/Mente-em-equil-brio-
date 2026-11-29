@@ -63,7 +63,7 @@ async function Content() {
         )}
 
         {verificado ? (
-          <Convite />
+          <Convite convites={convites} />
         ) : (
           <p className={areaStyles.notice}>
             Os convites ficam disponíveis depois que o seu registro profissional for validado.
