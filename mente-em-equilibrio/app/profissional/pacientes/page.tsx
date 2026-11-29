@@ -4,7 +4,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth/require-roles";
 import { createClient } from "@/lib/supabase/server";
 import { AreaHeader } from "@/components/area/area-header";
-import { Convite } from "@/components/profissional/convite";
+import { Convite, type ConviteItem } from "@/components/profissional/convite";
 import { dataCurta, type PacienteVinculado } from "@/lib/diario";
 import { formatarDataHora } from "@/lib/agenda";
 import areaStyles from "@/components/area/area.module.css";
