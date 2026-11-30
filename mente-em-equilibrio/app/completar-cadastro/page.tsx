@@ -29,7 +29,6 @@ async function Content() {
   const papel = p.role as Role;
   const recusado = papel === "profissional" && p.status_verificacao === "recusado";
 
-  // quem já está completo só volta aqui para corrigir um cadastro recusado
   if (!cadastroIncompleto(p) && !recusado) redirect(ROUTES[papel]);
 
   return (

@@ -76,7 +76,6 @@ export default function LoginForm() {
   const isSignup = mode === "signup";
   const isPro = role === "profissional";
 
-  /* Já está logado? Vai direto para a área certa. */
   useEffect(() => {
     let active = true;
     (async () => {
@@ -89,7 +88,6 @@ export default function LoginForm() {
     return () => { active = false; };
   }, [supabase, router]);
 
-  /* Link de convite: /?convite=CODIGO abre direto o cadastro de paciente */
   useEffect(() => {
     const cod = new URLSearchParams(window.location.search).get("convite");
     const limpo = cod ? limparConvite(cod) : "";
@@ -106,7 +104,6 @@ export default function LoginForm() {
   const changeRole = (r: Role) => { setRole(r); setMsg(null); };
   const changeMode = (m: Mode) => { setMode(m); setMsg(null); };
 
-  /* Devolve o nome do profissional se o convite for válido; senão, null */
   async function consultarConvite(codigo: string): Promise<string | null> {
     if (codigo.length < 6) {
       setConviteNome(null);
@@ -210,8 +207,6 @@ export default function LoginForm() {
           },
         });
         if (error) throw error;
-        // com confirmação de e-mail ligada, o Supabase não dá erro para e-mail repetido:
-        // devolve um usuário sem "identities"
         if (data.user && data.user.identities?.length === 0) {
           setMsg({ text: "Este e-mail já tem cadastro. Use a aba Entrar.", type: "error" });
           return;

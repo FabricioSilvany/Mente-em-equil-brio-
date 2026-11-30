@@ -27,7 +27,7 @@ async function Content() {
   const proximas = todas.filter((c) => c.status === "agendada" && fim(c) > agora);
 
   const hoje = chaveDoDia(new Date(agora));
-  const amanha = chaveDoDia(new Date(agora + 24 * 60 * 60 * 1000)); // Bahia não usa horário de verão
+  const amanha = chaveDoDia(new Date(agora + 24 * 60 * 60 * 1000));
 
   return (
     <>

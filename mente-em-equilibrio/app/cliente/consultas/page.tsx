@@ -25,9 +25,8 @@ async function Content() {
   const agora = Date.now();
   const fim = (c: Consulta) => new Date(c.inicio).getTime() + c.duracao_min * 60_000;
 
-  // a função do banco já devolve em ordem de data (da mais próxima para a mais distante)
   const proximas = todas.filter((c) => c.status === "agendada" && fim(c) > agora);
-  const historico = todas.filter((c) => !proximas.includes(c)).reverse(); // mais recentes primeiro
+  const historico = todas.filter((c) => !proximas.includes(c)).reverse();
 
   return (
     <>
