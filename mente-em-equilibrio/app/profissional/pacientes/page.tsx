@@ -42,6 +42,25 @@ async function Content() {
     );
   }
 
+  let convites: ConviteItem[] = [];
+  if (verificado) {
+    const { data: lista, error: erroLista } = await supabase.rpc("listar_convites");
+    if (erroLista) console.error("Erro ao buscar convites:", erroLista);
+    const agora = Date.now();
+    convites = ((erroLista ? [] : (lista ?? [])) as Omit<ConviteItem, "status">[]).map(
+      (c): ConviteItem => ({
+        ...c,
+        status: c.cancelado_em
+          ? "cancelado"
+          : c.usado_em
+            ? "usado"
+            : new Date(c.expira_em).getTime() <= agora
+              ? "expirado"
+              : "pendente",
+      }),
+    );
+  }
+
   return (
     <>
       <AreaHeader displayName={displayName} />
@@ -52,7 +71,7 @@ async function Content() {
         <div>
           <h1 className={areaStyles.title}>Meus pacientes</h1>
           <p className={areaStyles.lead}>
-            Pacientes vinculados a você, por agendamento ou por convite.
+            Pacientes vinculados a você por convite.
           </p>
         </div>
 
