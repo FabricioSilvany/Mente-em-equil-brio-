@@ -27,13 +27,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body className={`${geistSans.className} antialiased`}>
-        <ThemeProvider>
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
           {children}
-        </ThemeProvider>
       </body>
     </html>
   );
