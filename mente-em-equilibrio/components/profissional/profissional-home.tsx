@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Clock, UserRound, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, UserRound, Users, type LucideIcon } from "lucide-react";
 import { formatarHora, type Consulta } from "@/lib/agenda";
 import styles from "../area/area.module.css";
 import lista from "../area/consultas.module.css";
@@ -24,11 +24,6 @@ const ATALHOS: Atalho[] = [
     title: "Meus pacientes",
     text: "Veja seus pacientes, convide novos e leia o diário compartilhado.",
     href: "/profissional/pacientes",
-  },
-  {
-    icon: Clock,
-    title: "Disponibilidade",
-    text: "Defina os dias e horários em que você atende.",
   },
   {
     icon: UserRound,
